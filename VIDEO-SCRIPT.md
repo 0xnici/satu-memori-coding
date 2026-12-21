@@ -10,9 +10,11 @@ blueprint: krem, hijau botol, pohon memori kiri, codex kanan.
    lalu layar diff menunjukkan jawabannya.
 3. Knowledge Codex: pohon ~/memory/ di kiri, aturan tim tiap aturan ada
    alasan kenapanya, tooltip aturan, Ctrl K cari memori tanpa geser layout.
-4. Adu Model live: Agent A claude-haiku-5-5 menyimpan keputusan,
+4. Adu Model: tombol Jalankan Adu Live memutar ulang bukti live yang
+   sudah tercatat (Agent A claude-haiku-5-5 menyimpan keputusan,
    animasi COMMITTED ke RETRIEVED, Agent B deepseek-v4.1-flash sesi fresh
-   menjawab dari memori saja.
+   menjawab dari memori saja). Caption jujur: "Replay deterministik dari
+   bukti live, biar demo tidak gagal jaringan."
 5. Jejak Keputusan: aturan salah direvisi lalu di-rollback, jejak utuh.
 6. Strip Meko: 4 memories seed, Collective Memory 1, Shared Knowledge 1,
    vectorized, API key sudah dibuat.

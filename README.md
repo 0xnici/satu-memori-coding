@@ -3,6 +3,8 @@
 Shared memory for every coding agent on the team, built for ContextCon
 (theme 01, coding agents) on the Meko context layer.
 
+![Satu Memori Coding pitch hero](evidence/pitch-deck-hero-frame.png)
+
 The problem: multi-agent teams re-brief every new session. Rules learned
 by one agent die with its context window, and a wrong memory, once
 shared, spreads to every model.
@@ -26,7 +28,11 @@ memory travelling from Agent A to Agent B.
   retrieved memory plus a task, never the original brief, and obeys.
   Live proof in `evidence/adu-model-live.json`: claude-haiku-5-5 stored
   the panel name, deepseek-v4.1-flash answered with it and kept the
-  no-em-dash rule. All three checks passed.
+  no-em-dash rule. All three checks passed. The showcase button
+  "Jalankan Adu Live" replays that proven run deterministically from
+  `static/mock-adu.json` (Agent A badge: GUARDED / FALLBACK MODE), so
+  the pitch demo cannot fail on a network hiccup. It is a replay of
+  the recorded live proof, not a fresh model call.
 - **Jejak Keputusan (decision trail):** every rule is versioned with
   why, source, owner, and time. Rollback restores the previous version
   as a new version, so history is never lost. A wrong shared memory can
@@ -60,6 +66,11 @@ The Adu Model panel calls TurboRouter (OpenAI-compatible,
 
 Agent models are configurable with `SMC_AGENT_A_MODEL` and
 `SMC_AGENT_B_MODEL`.
+
+Showcase and pitch UI frozen 2026-12-21: desktop split-screen codex,
+mobile 2x2 stats with a clear CODEX VIEW section break, metric labels
+standardized (4 SEED MEMORIES, 1 COLLECTIVE MEMORY, 1 SHARED
+KNOWLEDGE, VECTORIZED), tests 9/9 passing. Screenshots in `evidence/`.
 
 ## Status and gates
 

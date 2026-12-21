@@ -55,22 +55,30 @@
       "rule_id": "rule-005",
       "detail": "Panel perbandingan model namanya Adu Model, bukan Model Battle.",
       "owner": "Owner"
+    },
+    {
+      "at": "2026-12-21T16:34:00+00:00",
+      "detail": "4 Learnings dipromosikan: antrean 4 menjadi 0, Collective Memory 1 menjadi 5, Shared Knowledge 1 menjadi 5.",
+      "kind": "meko_promotion",
+      "owner": "Owner",
+      "rule_id": null
     }
   ],
   "meko": {
     "api_key": "sudah_dibuat",
     "api_key_name": "Satu Memori Coding",
-    "collective_memory": 1,
-    "shared_knowledge": 1,
+    "collective_memory": 5,
+    "shared_knowledge": 5,
     "memories": 4,
-    "learnings_ready": 4,
+    "learnings_ready": 0,
     "conversations": 3,
     "datapack": "Satu Memori Coding",
-    "note": "API key Meko sudah dibuat 21 Des 2026, nilai key hanya di Secure Vault. Seed 4 aturan generik masuk datapack: Memories 4, Learnings 4 siap promosi, Collective Memory 1.",
+    "note": "API key Meko sudah dibuat 21 Des 2026, nilai key hanya di Secure Vault. Seed 4 aturan generik masuk datapack lalu dipromosikan 21 Des 2026: antrean Learnings 0, Collective Memory 5, Shared Knowledge 5.",
     "spike_at": "2026-12-21",
     "seeded_at": "2026-12-21",
-    "status": "seed_lulus",
-    "vectorized": true
+    "status": "promosi_lulus",
+    "vectorized": true,
+    "promoted_at": "2026-12-21"
   },
   "rules": [
     {

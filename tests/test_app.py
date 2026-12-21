@@ -13,11 +13,14 @@ def fresh_store():
 
 
 class MemoryStoreTest(unittest.TestCase):
-    def test_seed_has_meko_spike_counts(self):
+    def test_seed_has_meko_promoted_counts(self):
         store = fresh_store()
-        self.assertEqual(store["meko"]["collective_memory"], 1)
-        self.assertEqual(store["meko"]["shared_knowledge"], 1)
+        self.assertEqual(store["meko"]["collective_memory"], 5)
+        self.assertEqual(store["meko"]["shared_knowledge"], 5)
+        self.assertEqual(store["meko"]["learnings_ready"], 0)
+        self.assertEqual(store["meko"]["status"], "promosi_lulus")
         self.assertTrue(store["meko"]["vectorized"])
+        self.assertIn("meko_promotion", [e["kind"] for e in store["events"]])
 
     def test_add_rule_requires_why(self):
         store = fresh_store()
@@ -63,6 +66,10 @@ class MemoryStoreTest(unittest.TestCase):
         self.assertEqual(store["meko"]["api_key"], "sudah_dibuat")
         self.assertEqual(store["meko"]["memories"], 4)
         self.assertTrue(datapack["seed_evidence"]["api_key_created"])
+        self.assertEqual(datapack["promotion_evidence"]["learnings_promoted"], 4)
+        self.assertEqual(datapack["promotion_evidence"]["learnings_queue"], 0)
+        self.assertEqual(datapack["promotion_evidence"]["collective_memory"], 5)
+        self.assertEqual(datapack["promotion_evidence"]["shared_knowledge"], 5)
         # Aturan boleh menyebut kata secret, nilai kredensial tidak boleh ada.
         blob = json.dumps(datapack)
         for forbidden in ("sk-", "Bearer ", "meko_api_key_value"):

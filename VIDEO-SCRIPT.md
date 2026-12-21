@@ -1,7 +1,8 @@
 # Naskah Video Demo (caption tanpa suara, di bawah 5 menit)
 
-Belum dirender dan belum dipublikasikan. Render dan publikasi menunggu
-ACC eksplisit Owner. Subtitle humanize di bar bawah, tidak menutupi layar.
+Sudah dirender dengan subtitle English humanize di bar bawah, tidak
+menutupi layar, lalu dipublikasikan lewat GitHub release untuk submit
+ContextCon HackerEarth.
 Visual yang direkam adalah versi final Knowledge Codex editorial
 blueprint: krem, hijau botol, pohon memori kiri, codex kanan.
 
@@ -16,6 +17,6 @@ blueprint: krem, hijau botol, pohon memori kiri, codex kanan.
    menjawab dari memori saja). Caption jujur: "Replay deterministik dari
    bukti live, biar demo tidak gagal jaringan."
 5. Jejak Keputusan: aturan salah direvisi lalu di-rollback, jejak utuh.
-6. Strip Meko: 4 memories seed, Collective Memory 1, Shared Knowledge 1,
-   vectorized, API key sudah dibuat.
+6. Strip Meko: 4 memories seed, Collective Memory 5, Shared Knowledge 5,
+   antrean Learnings 0 sesudah promosi, vectorized, API key sudah dibuat.
 7. Penutup: "Satu memori. Semua agent. Keputusan bisa ditanya kenapa."

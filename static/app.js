@@ -1,7 +1,7 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let state = null;
-const KIND_LABEL = {spike:"Spike Meko", meko_seed:"Seed Meko", rule_created:"Aturan dibuat",
+const KIND_LABEL = {spike:"Spike Meko", meko_seed:"Seed Meko", meko_promotion:"Promosi Meko", rule_created:"Aturan dibuat",
   rule_revised:"Aturan direvisi", rule_rollback:"Rollback", adu_run:"Run Adu Model"};
 function fmtDate(iso) {
   const d = new Date(iso);

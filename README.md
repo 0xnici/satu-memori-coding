@@ -69,10 +69,11 @@ The Adu Model panel calls TurboRouter (OpenAI-compatible,
 Agent models are configurable with `SMC_AGENT_A_MODEL` and
 `SMC_AGENT_B_MODEL`.
 
-Showcase and pitch UI frozen 2026-12-21: desktop split-screen codex,
-mobile 2x2 stats with a clear CODEX VIEW section break, metric labels
-standardized (4 SEED MEMORIES, 1 COLLECTIVE MEMORY, 1 SHARED
-KNOWLEDGE, VECTORIZED), tests 10/10 passing. Screenshots in `evidence/`.
+Showcase and pitch UI frozen 2026-12-21, Meko counts synced after
+promotion on 2026-12-22: desktop split-screen codex, mobile 2x2 stats
+with a clear CODEX VIEW section break, metric labels standardized
+(4 SEED MEMORIES, 5 COLLECTIVE MEMORY, 5 SHARED KNOWLEDGE,
+VECTORIZED), tests 10/10 passing. Screenshots in `evidence/`.
 
 ## Status and gates
 
@@ -82,7 +83,8 @@ KNOWLEDGE, VECTORIZED), tests 10/10 passing. Screenshots in `evidence/`.
   Next Meko gate is wiring live MCP retrieval into the dashboard.
 - Public repo: https://github.com/0xnici/satu-memori-coding (MIT).
   The 78-second demo video with English captions is rendered at
-  1920x1080, 60fps, freeze QC clean, and is being uploaded publicly
-  for the submission. Final HackerEarth submission waits for
-  explicit owner approval.
+  1920x1080, 60fps, freeze QC clean, and published in the
+  `v1.0-contextcon` GitHub release. The ContextCon HackerEarth
+  submission was published on 2026-12-22 under Challenge 1:
+  One Memory, Every Coding Agent.
 - Deadline: 18 Jan 2027, 14:59 WIB.

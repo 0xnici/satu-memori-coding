@@ -37,5 +37,13 @@
     "learnings_ready_for_promotion": 4,
     "collective_memory": 1,
     "api_key_created": true
+  },
+  "promotion_evidence": {
+    "date": "2026-12-21",
+    "learnings_promoted": 4,
+    "learnings_queue": 0,
+    "collective_memory": 5,
+    "shared_knowledge": 5,
+    "vectorized": true
   }
 }

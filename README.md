@@ -42,9 +42,11 @@ memory travelling from Agent A to Agent B.
   vectorized, and a fresh agent session answered from it correctly.
   The Meko API key was created the same day (value only in a secure
   vault) and four generic rules were seeded into the datapack:
-  Memories 0 to 4, Conversations 2 to 3, 4 Learnings ready for
-  promotion. Local seed in `data/seed.json` matches those four rules
-  exactly. No personal profile files ever enter the datapack.
+  Memories 0 to 4, Conversations 2 to 3. Those 4 Learnings were
+  promoted on 2026-12-21: Learnings queue 4 to 0, Collective Memory
+  1 to 5, Shared Knowledge 1 to 5. Local seed in `data/seed.json`
+  matches those four rules exactly. No personal profile files ever
+  enter the datapack.
 
 ## Run it
 
@@ -70,13 +72,17 @@ Agent models are configurable with `SMC_AGENT_A_MODEL` and
 Showcase and pitch UI frozen 2026-12-21: desktop split-screen codex,
 mobile 2x2 stats with a clear CODEX VIEW section break, metric labels
 standardized (4 SEED MEMORIES, 1 COLLECTIVE MEMORY, 1 SHARED
-KNOWLEDGE, VECTORIZED), tests 9/9 passing. Screenshots in `evidence/`.
+KNOWLEDGE, VECTORIZED), tests 10/10 passing. Screenshots in `evidence/`.
 
 ## Status and gates
 
 - Meko API key: created 2026-12-21, value only in a secure vault,
-  never in this repo. Next Meko gate is promoting the 4 seeded
-  Learnings and wiring live MCP retrieval into the dashboard.
-- Public repo, deploy, demo video, and HackerEarth submission each wait
-  for explicit owner approval. Nothing here is published yet.
+  never in this repo. The 4 seeded Learnings were promoted to
+  Collective Memory and Shared Knowledge on 2026-12-21 (both now 5).
+  Next Meko gate is wiring live MCP retrieval into the dashboard.
+- Public repo: https://github.com/0xnici/satu-memori-coding (MIT).
+  The 78-second demo video with English captions is rendered at
+  1920x1080, 60fps, freeze QC clean, and is being uploaded publicly
+  for the submission. Final HackerEarth submission waits for
+  explicit owner approval.
 - Deadline: 18 Jan 2027, 14:59 WIB.

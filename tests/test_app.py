@@ -78,6 +78,22 @@ class MemoryStoreTest(unittest.TestCase):
         for label in ("SEED MEMORIES", "COLLECTIVE MEMORY", "SHARED KNOWLEDGE", "VECTORIZED"):
             self.assertIn(label, js)
 
+    def test_showcase_freeze_contract(self):
+        root = Path(__file__).parent.parent / "static"
+        html = (root / "index.html").read_text()
+        js = (root / "app.js").read_text()
+        mock = json.loads((root / "mock-adu.json").read_text())
+        # Path codex hanya sekali di header stack, tidak dobel CODEX VIEW.
+        self.assertEqual(html.count("~/memory/codex"), 0)
+        self.assertIn("CODEX VIEW", html)
+        self.assertIn('id="crumb">codex', html)
+        # Ctrl+K dan Adu Live deterministic mock JSON.
+        self.assertIn("ctrlKey", js)
+        self.assertIn('fetch("mock-adu.json")', js)
+        self.assertNotIn('api("/api/adu"', js)
+        self.assertEqual(mock["states"], ["idle", "committed", "retrieved"])
+        self.assertTrue(all(mock["run"]["checks"].values()))
+
 
 if __name__ == "__main__":
     unittest.main()

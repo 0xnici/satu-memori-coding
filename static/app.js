@@ -207,8 +207,14 @@ $("#aduBtn").addEventListener("click", async () => {
   $("#commitPill").classList.add("working");
   const pulseMin = new Promise((r) => setTimeout(r, 1100));
   try {
-    const [data] = await Promise.all([api("/api/adu", {}), pulseMin]);
-    state = data.state;
+    // Showcase freeze: deterministic mock JSON, same state toggle every run.
+    const [mock] = await Promise.all([
+      fetch("mock-adu.json").then((r) => { if (!r.ok) throw new Error("mock-adu.json HTTP " + r.status); return r.json(); }),
+      pulseMin,
+    ]);
+    state.adu_runs = [mock.run, ...state.adu_runs.filter((r) => r.at !== mock.run.at)];
+    state.stats.adu_runs = Math.max(state.stats.adu_runs, 1);
+    document.body.dataset.aduState = mock.states[mock.states.length - 1];
     bridge.classList.remove("pulsing");
     bridge.classList.add("done");
     render();
@@ -221,7 +227,7 @@ $("#aduBtn").addEventListener("click", async () => {
     $("#commitPill").classList.remove("working");
     $("#aduError").textContent = e.message;
   }
-  btn.disabled = false; btn.textContent = "Jalankan Adu Live";
+  btn.disabled = false; btn.innerHTML = 'Jalankan Adu Live <span aria-hidden="true">→</span>';
 });
 
 /* ---------- Ctrl+K command bar ---------- */

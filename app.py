@@ -286,7 +286,8 @@ class Handler(BaseHTTPRequestHandler):
         if ROOT.joinpath("static").resolve() not in target.parents or not target.is_file():
             self.send_json({"error": "tidak ditemukan"}, 404)
             return
-        types = {".html": "text/html", ".css": "text/css", ".js": "text/javascript"}
+        types = {".html": "text/html", ".css": "text/css", ".js": "text/javascript",
+                 ".json": "application/json"}
         body = target.read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", types.get(target.suffix, "text/plain") + "; charset=utf-8")

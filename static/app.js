@@ -1,6 +1,14 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let state = null;
+const KIND_LABEL = {spike:"Spike Meko", meko_seed:"Seed Meko", rule_created:"Aturan dibuat",
+  rule_revised:"Aturan direvisi", rule_rollback:"Rollback", adu_run:"Run Adu Model"};
+function fmtDate(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleString("id-ID", {day:"numeric", month:"short", year:"numeric",
+    hour:"2-digit", minute:"2-digit", timeZone:"Asia/Jakarta"}) + " WIB";
+}
 
 async function api(path, body) {
   const res = await fetch(path, body ? {
@@ -15,8 +23,8 @@ async function api(path, body) {
 function render() {
   const m = state.meko;
   $("#mekoStrip").innerHTML =
-    "<b>Meko Context Layer</b><br><small>Datapack: " + esc(m.datapack) +
-    " · spike " + esc(m.spike_at) + " lulus · API key: " + esc(m.api_key.replace("_", " ")) + "</small>" +
+    '<p class="meko-title">Meko Context Layer</p><p class="meko-meta">Datapack ' + esc(m.datapack) +
+    " · spike " + esc(m.spike_at) + " lulus · API key " + esc(m.api_key.replace("_", " ")) + "</p>" +
     '<div class="row"><div><div class="num">' + (m.memories ?? "-") + '</div><small>Memories seed</small></div>' +
     '<div><div class="num">' + m.collective_memory + '</div><small>Collective Memory</small></div>' +
     '<div><div class="num">' + m.shared_knowledge + '</div><small>Shared Knowledge</small></div>' +
@@ -41,13 +49,14 @@ function render() {
     ].map(([ok, label]) => '<span class="check' + (ok ? "" : " fail") + '">' + (ok ? "✓ " : "✗ ") + label + "</span>").join("");
   }
   $("#ruleCount").textContent = s.active_rules + " aktif";
-  $("#rules").innerHTML = state.rules.map((r) =>
-    '<article class="rule"><p><strong>' + esc(r.text) + "</strong></p>" +
-    '<p class="why">Kenapa: ' + esc(r.why) + "</p>" +
-    '<p class="meta">v' + r.current_version + " · " + esc(r.source) + " · " + esc(r.owner) + " · " + esc(r.updated_at) + "</p>" +
-    '<button data-revise="' + r.id + '">Revisi</button> ' +
+  $("#rules").innerHTML = state.rules.map((r, i) =>
+    '<article class="rule"><span class="no" aria-hidden="true">' + String(i + 1).padStart(2, "0") + "</span>" +
+    '<p class="rule-text">' + esc(r.text) + "</p>" +
+    '<p class="why"><b>Kenapa:</b> ' + esc(r.why) + "</p>" +
+    '<p class="meta">v' + r.current_version + " · " + esc(r.source) + " · " + esc(r.owner) + " · " + esc(fmtDate(r.updated_at)) + "</p>" +
+    '<div class="actions"><button data-revise="' + r.id + '">Revisi</button>' +
     (r.can_rollback ? '<button data-rollback="' + r.id + '">Rollback versi sebelumnya</button>' : "") +
-    "</article>").join("");
+    "</div></article>").join("");
   document.querySelectorAll("[data-revise]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const rule = state.rules.find((r) => r.id === btn.dataset.revise);
@@ -69,8 +78,9 @@ function render() {
     });
   });
   $("#events").innerHTML = state.events.map((e) =>
-    '<div class="event"><span>' + esc(e.at) + '</span><span class="kind">' + esc(e.kind) +
-    "</span><span>" + esc(e.detail) + " <small>(" + esc(e.owner) + ")</small></span></div>").join("");
+    '<div class="event"><span class="at">' + esc(fmtDate(e.at)) + '</span><span class="kind">' +
+    esc(KIND_LABEL[e.kind] || e.kind) +
+    '</span><span class="detail">' + esc(e.detail) + " <small>(" + esc(e.owner) + ")</small></span></div>").join("");
 }
 
 $("#ruleForm").addEventListener("submit", async (ev) => {

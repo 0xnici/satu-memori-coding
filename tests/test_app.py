@@ -94,6 +94,12 @@ class MemoryStoreTest(unittest.TestCase):
         self.assertEqual(mock["states"], ["idle", "committed", "retrieved"])
         self.assertTrue(all(mock["run"]["checks"].values()))
 
+    def test_desktop_meko_card_padding_contract(self):
+        css = (Path(__file__).parent.parent / "static" / "styles.css").read_text()
+        self.assertIn("@media(min-width:981px)", css)
+        self.assertIn(".meko-strip{padding:22px 22px 24px}", css)
+        self.assertIn(".meko-privacy{margin-top:16px;padding-top:14px}", css)
+
 
 if __name__ == "__main__":
     unittest.main()

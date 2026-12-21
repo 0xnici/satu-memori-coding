@@ -9,7 +9,6 @@ function fmtDate(iso) {
   return d.toLocaleString("id-ID", {day:"numeric", month:"short", year:"numeric",
     hour:"2-digit", minute:"2-digit", timeZone:"Asia/Jakarta"}) + " WIB";
 }
-
 async function api(path, body) {
   const res = await fetch(path, body ? {
     method: "POST", headers: {"Content-Type": "application/json"},
@@ -18,6 +17,79 @@ async function api(path, body) {
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
   return data;
+}
+function goto(id, crumb) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({behavior: "smooth", block: "start"});
+  if (crumb) $("#crumb").textContent = crumb;
+  if (el.classList.contains("rule")) {
+    el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 1800);
+  }
+}
+
+/* ---------- Pohon ~/memory/ collapsible ---------- */
+function renderTree() {
+  const rules = state.rules.map((r, i) =>
+    '<li><a href="#rule-' + r.id + '" data-goto="rule-' + r.id + '" data-crumb="aturan-tim/' + r.id + '.md">' +
+    '<span class="file">' + String(i + 1).padStart(2, "0") + '</span> ' + esc(r.text) + "</a></li>").join("");
+  $("#tree").innerHTML =
+    '<details open><summary>bukti/<span class="count">2 lembar</span></summary><ul>' +
+      '<li><a href="#sec-adu" data-goto="sec-adu" data-crumb="bukti/adu-model.md"><span class="file">md</span> Panel Adu Model</a></li>' +
+      '<li><a href="#sec-diff" data-goto="sec-diff" data-crumb="diff/masalah-vs-solusi.diff"><span class="file">diff</span> Masalah vs Solusi</a></li>' +
+    "</ul></details>" +
+    '<details' + (window.innerWidth > 980 ? " open" : "") + '><summary>aturan-tim/<span class="count">' + state.rules.length + ' aturan</span></summary><ul>' + rules + "</ul></details>" +
+    '<details><summary>jejak/<span class="count">' + state.events.length + ' entri</span></summary><ul>' +
+      '<li><a href="#sec-events" data-goto="sec-events" data-crumb="jejak/keputusan.log"><span class="file">log</span> Jejak Keputusan</a></li>' +
+      '<li><a href="#sec-rules" data-goto="sec-rules" data-crumb="aturan-tim/tambah.md"><span class="file">md</span> Tambah ingatan baru</a></li>' +
+    "</ul></details>";
+  document.querySelectorAll("[data-goto]").forEach((a) => {
+    a.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      document.querySelectorAll(".tree a.active").forEach((x) => x.classList.remove("active"));
+      a.classList.add("active");
+      goto(a.dataset.goto, a.dataset.crumb);
+    });
+  });
+}
+
+/* ---------- Diff view: masalah awal vs solusi akhir ---------- */
+function diffBlocks() {
+  const blocks = [];
+  // Nyata dari data: aturan yang pernah direvisi/di-rollback.
+  for (const r of state.rules) {
+    if (r.versions && r.versions.length >= 2) {
+      const bad = r.versions[r.versions.length - 2];
+      const good = r.versions[r.versions.length - 1];
+      if (bad.text !== good.text) {
+        blocks.push({
+          file: "aturan-tim/" + r.id + ".md",
+          meta: "v" + bad.version + " → v" + good.version + " · " + (good.action === "rollback" ? "rollback" : "revisi"),
+          before: bad.text, after: good.text, why: good.why,
+        });
+      }
+    }
+  }
+  // Pasangan konsep inti codex, selalu tampil sebagai lembar pembuka.
+  blocks.unshift({
+    file: "konsep/handoff-agent.md", meta: "cara lama → cara codex",
+    before: "Setiap agent baru di-brief ulang dari nol, keputusan lama hilang di chat.",
+    after: "Agent baru membaca memori bersama: aturan, alasan, dan jejak versi ikut terbawa.",
+    why: "Handoff tanpa ulang konteks adalah inti Satu Memori Coding.",
+  });
+  return blocks;
+}
+function renderDiff() {
+  const blocks = diffBlocks();
+  $("#diffCount").textContent = blocks.length + " diff";
+  $("#diffView").innerHTML = blocks.map((b) =>
+    '<article class="diff-block"><div class="diff-head"><span><b>' + esc(b.file) + "</b></span><span>" + esc(b.meta) + "</span></div>" +
+    '<div class="diff-cols">' +
+      '<div class="diff-col before"><h3>− Masalah awal</h3><p class="diff-line minus">- ' + esc(b.before) + "</p></div>" +
+      '<div class="diff-col after"><h3>+ Solusi akhir</h3><p class="diff-line plus">+ ' + esc(b.after) + "</p>" +
+      '<p class="diff-why"><b>Kenapa:</b> ' + esc(b.why) + "</p></div>" +
+    "</div></article>").join("");
 }
 
 function render() {
@@ -50,7 +122,7 @@ function render() {
   }
   $("#ruleCount").textContent = s.active_rules + " aktif";
   $("#rules").innerHTML = state.rules.map((r, i) =>
-    '<article class="rule"><span class="no" aria-hidden="true">' + String(i + 1).padStart(2, "0") + "</span>" +
+    '<article class="rule" id="rule-' + r.id + '"><span class="no" aria-hidden="true">' + String(i + 1).padStart(2, "0") + "</span>" +
     '<p class="rule-text">' + esc(r.text) + "</p>" +
     '<p class="why"><b>Kenapa:</b> ' + esc(r.why) + "</p>" +
     '<p class="meta">v' + r.current_version + " · " + esc(r.source) + " · " + esc(r.owner) + " · " + esc(fmtDate(r.updated_at)) + "</p>" +
@@ -66,6 +138,7 @@ function render() {
       form.elements.why.value = "";
       form.querySelector("button[type=submit]").textContent = "Simpan Revisi " + rule.id;
       form.scrollIntoView({behavior: "smooth", block: "center"});
+      form.elements.why.focus();
     });
   });
   document.querySelectorAll("[data-rollback]").forEach((btn) => {
@@ -81,6 +154,8 @@ function render() {
     '<div class="event"><span class="at">' + esc(fmtDate(e.at)) + '</span><span class="kind">' +
     esc(KIND_LABEL[e.kind] || e.kind) +
     '</span><span class="detail">' + esc(e.detail) + " <small>(" + esc(e.owner) + ")</small></span></div>").join("");
+  renderTree();
+  renderDiff();
 }
 
 $("#ruleForm").addEventListener("submit", async (ev) => {
@@ -107,6 +182,88 @@ $("#aduBtn").addEventListener("click", async () => {
     state = data.state; render();
   } catch (e) { $("#aduError").textContent = e.message; }
   btn.disabled = false; btn.textContent = "Jalankan Adu Live";
+});
+
+/* ---------- Ctrl+K command bar ---------- */
+let cmdItems = [], cmdSel = 0;
+function cmdIndex() {
+  const items = [
+    {kind: "aksi", label: "Jalankan Adu Live dua model", sub: "bukti/adu-model.md",
+     run: () => { goto("sec-adu", "bukti/adu-model.md"); $("#aduBtn").click(); }},
+    {kind: "lembar", label: "Panel Adu Model", sub: "bukti/adu-model.md",
+     run: () => goto("sec-adu", "bukti/adu-model.md")},
+    {kind: "lembar", label: "Diff: Masalah Awal vs Solusi Akhir", sub: "diff/masalah-vs-solusi.diff",
+     run: () => goto("sec-diff", "diff/masalah-vs-solusi.diff")},
+    {kind: "lembar", label: "Aturan Tim", sub: "aturan-tim/",
+     run: () => goto("sec-rules", "aturan-tim/")},
+    {kind: "lembar", label: "Jejak Keputusan", sub: "jejak/keputusan.log",
+     run: () => goto("sec-events", "jejak/keputusan.log")},
+    {kind: "aksi", label: "Tambah ingatan baru", sub: "aturan-tim/tambah.md",
+     run: () => { goto("sec-rules", "aturan-tim/tambah.md");
+       setTimeout(() => $("#ruleForm").elements.text.focus(), 450); }},
+  ];
+  if (state) {
+    for (const r of state.rules) {
+      items.push({kind: "aturan", label: r.text, sub: r.id + " · v" + r.current_version,
+        hay: r.text + " " + r.why + " " + r.id,
+        run: () => goto("rule-" + r.id, "aturan-tim/" + r.id + ".md")});
+    }
+    for (const e of state.events) {
+      items.push({kind: "jejak", label: e.detail, sub: KIND_LABEL[e.kind] || e.kind,
+        hay: e.detail + " " + e.kind,
+        run: () => goto("sec-events", "jejak/keputusan.log")});
+    }
+  }
+  return items;
+}
+function renderCmd(query) {
+  const q = query.trim().toLowerCase();
+  cmdItems = cmdIndex().filter((it) =>
+    !q || (it.label + " " + it.sub + " " + (it.hay || "")).toLowerCase().includes(q)).slice(0, 9);
+  cmdSel = 0;
+  $("#cmdResults").innerHTML = cmdItems.length
+    ? cmdItems.map((it, i) =>
+        '<li role="option" data-i="' + i + '"' + (i === cmdSel ? ' class="selected"' : "") +
+        '><span class="kind">' + esc(it.kind) + '</span><span class="label">' + esc(it.label) +
+        '</span><span class="sub">' + esc(it.sub) + "</span></li>").join("")
+    : '<li class="empty">Tidak ada memori yang cocok. Coba kata lain.</li>';
+  document.querySelectorAll("#cmdResults li[data-i]").forEach((li) => {
+    li.addEventListener("click", () => runCmd(Number(li.dataset.i)));
+    li.addEventListener("mousemove", () => selectCmd(Number(li.dataset.i)));
+  });
+}
+function selectCmd(i) {
+  cmdSel = i;
+  document.querySelectorAll("#cmdResults li[data-i]").forEach((li) =>
+    li.classList.toggle("selected", Number(li.dataset.i) === i));
+}
+function openCmd() {
+  $("#cmdOverlay").hidden = false;
+  $("#cmdInput").value = "";
+  renderCmd("");
+  $("#cmdInput").focus();
+}
+function closeCmd() { $("#cmdOverlay").hidden = true; }
+function runCmd(i) {
+  const it = cmdItems[i];
+  if (!it) return;
+  closeCmd();
+  it.run();
+}
+$("#cmdOpen").addEventListener("click", openCmd);
+$("#cmdOverlay").addEventListener("click", (ev) => { if (ev.target.id === "cmdOverlay") closeCmd(); });
+$("#cmdInput").addEventListener("input", (ev) => renderCmd(ev.target.value));
+document.addEventListener("keydown", (ev) => {
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
+    ev.preventDefault();
+    $("#cmdOverlay").hidden ? openCmd() : closeCmd();
+    return;
+  }
+  if ($("#cmdOverlay").hidden) return;
+  if (ev.key === "Escape") closeCmd();
+  else if (ev.key === "ArrowDown") { ev.preventDefault(); selectCmd(Math.min(cmdSel + 1, cmdItems.length - 1)); }
+  else if (ev.key === "ArrowUp") { ev.preventDefault(); selectCmd(Math.max(cmdSel - 1, 0)); }
+  else if (ev.key === "Enter") { ev.preventDefault(); runCmd(cmdSel); }
 });
 
 api("/api/state").then((data) => { state = data; render(); })

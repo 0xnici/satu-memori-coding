@@ -24,8 +24,11 @@ shared, spreads to every model.
 - **Meko Context Layer strip:** datapack "Satu Memori Coding". Spike
   proven 2026-12-21: Collective Memory 1, Shared Knowledge 1,
   vectorized, and a fresh agent session answered from it correctly.
-  Seed entries are generic and publishable in `data/meko-datapack.json`.
-  No personal profile files ever enter the datapack.
+  The Meko API key was created the same day (value only in a secure
+  vault) and four generic rules were seeded into the datapack:
+  Memories 0 to 4, Conversations 2 to 3, 4 Learnings ready for
+  promotion. Local seed in `data/seed.json` matches those four rules
+  exactly. No personal profile files ever enter the datapack.
 
 ## Run it
 
@@ -50,8 +53,9 @@ Agent models are configurable with `SMC_AGENT_A_MODEL` and
 
 ## Status and gates
 
-- Meko API key: not created yet. The spike ran on Meko Cloud Free; the
-  API key is the next gate and belongs in a secure vault, not this repo.
+- Meko API key: created 2026-12-21, value only in a secure vault,
+  never in this repo. Next Meko gate is promoting the 4 seeded
+  Learnings and wiring live MCP retrieval into the dashboard.
 - Public repo, deploy, demo video, and HackerEarth submission each wait
   for explicit owner approval. Nothing here is published yet.
 - Deadline: 18 Jan 2027, 14:59 WIB.

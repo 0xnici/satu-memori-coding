@@ -1,1 +1,41 @@
-{"datapack":"Satu Memori Coding","entries":[{"kind":"rule","text":"Jangan pakai em dash di copy produk. Pakai titik dua atau kalimat pendek.","why":"Copy terasa ditulis manusia dan gampang dibaca di HP."},{"kind":"rule","text":"Bukti sebelum klaim: jalankan, ukur, atau screenshot dulu baru bilang selesai.","why":"Klaim tanpa bukti bikin permukaan lain tertinggal versi lama."},{"kind":"rule","text":"Lisensi dicek dulu sebelum memakai kode, font, atau aset orang lain.","why":"Galeri desain bukan lisensi. Yang diambil pola, bukan asetnya."},{"kind":"rule","text":"Submit, deploy, dan publish wajib persetujuan eksplisit pemilik proyek.","why":"Aksi publik tidak boleh jalan dari tebakan agent."}],"purpose":"Shared memory for every coding agent on the team. Generic rules only, safe to publish. No personal profile files.","spike_evidence":{"collective_memory":1,"date":"2026-12-21","fresh_session_answered_correctly":true,"shared_knowledge":1,"vectorized":true}}
+{
+  "datapack": "Satu Memori Coding",
+  "purpose": "Shared memory for every coding agent on the team. Generic rules only, safe to publish. No personal profile files.",
+  "entries": [
+    {
+      "kind": "rule",
+      "text": "Selalu jalankan pengujian relevan sebelum menyatakan perubahan kode selesai.",
+      "why": "Klaim selesai harus dibuktikan tes yang jalan, bukan tebakan agent."
+    },
+    {
+      "kind": "rule",
+      "text": "Jangan pernah menulis secret, API key, token, atau kata sandi ke kode, log, atau commit.",
+      "why": "Kredensial yang bocor ke repo atau log sulit ditarik kembali."
+    },
+    {
+      "kind": "rule",
+      "text": "Buat perubahan sekecil mungkin yang menyelesaikan masalah dan hindari refactor tidak terkait.",
+      "why": "Perubahan kecil gampang ditinjau, diuji, dan di-rollback bila salah."
+    },
+    {
+      "kind": "rule",
+      "text": "Periksa pesan error dan log relevan sebelum mengubah kode untuk memperbaiki bug.",
+      "why": "Perbaikan dari bukti error lebih tepat daripada mengubah kode menebak."
+    }
+  ],
+  "spike_evidence": {
+    "collective_memory": 1,
+    "shared_knowledge": 1,
+    "vectorized": true,
+    "date": "2026-12-21",
+    "fresh_session_answered_correctly": true
+  },
+  "seed_evidence": {
+    "date": "2026-12-21",
+    "memories": 4,
+    "conversations": 3,
+    "learnings_ready_for_promotion": 4,
+    "collective_memory": 1,
+    "api_key_created": true
+  }
+}

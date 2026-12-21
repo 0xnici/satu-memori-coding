@@ -17,7 +17,8 @@ function render() {
   $("#mekoStrip").innerHTML =
     "<b>Meko Context Layer</b><br><small>Datapack: " + esc(m.datapack) +
     " · spike " + esc(m.spike_at) + " lulus · API key: " + esc(m.api_key.replace("_", " ")) + "</small>" +
-    '<div class="row"><div><div class="num">' + m.collective_memory + '</div><small>Collective Memory</small></div>' +
+    '<div class="row"><div><div class="num">' + (m.memories ?? "-") + '</div><small>Memories seed</small></div>' +
+    '<div><div class="num">' + m.collective_memory + '</div><small>Collective Memory</small></div>' +
     '<div><div class="num">' + m.shared_knowledge + '</div><small>Shared Knowledge</small></div>' +
     '<div><div class="num">' + (m.vectorized ? "✓" : "-") + '</div><small>Vectorized</small></div></div>';
   const s = state.stats;
@@ -35,7 +36,7 @@ function render() {
     $("#aduChecks").innerHTML = [
       [c.different_models, "Dua model berbeda"],
       [c.b_uses_adumodel_name, "Agent B pakai nama dari memori"],
-      [c.b_no_em_dash, "Agent B patuh aturan em dash"],
+      [c.b_no_em_dash, "Agent B tanpa em dash"],
       [true, "Brief tidak diulang ke Agent B"],
     ].map(([ok, label]) => '<span class="check' + (ok ? "" : " fail") + '">' + (ok ? "✓ " : "✗ ") + label + "</span>").join("");
   }

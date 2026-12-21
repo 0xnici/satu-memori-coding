@@ -52,11 +52,20 @@ class MemoryStoreTest(unittest.TestCase):
         self.assertEqual(state["models"]["agent_a"], "claude-haiku-5-5")
         self.assertEqual(state["models"]["agent_b"], "deepseek-v4.1-flash")
 
-    def test_datapack_seed_is_generic(self):
+    def test_datapack_seed_is_generic_and_synced(self):
         datapack = json.loads(
             (Path(__file__).parent.parent / "data" / "meko-datapack.json").read_text())
-        blob = json.dumps(datapack).lower()
-        for forbidden in ("api_key", "password", "token", "secret"):
+        store = fresh_store()
+        # Seed lokal sama persis 4 aturan yang masuk datapack Meko.
+        self.assertEqual([e["text"] for e in datapack["entries"]],
+                         [app.current_text(r) for r in store["rules"]])
+        self.assertEqual(len(datapack["entries"]), 4)
+        self.assertEqual(store["meko"]["api_key"], "sudah_dibuat")
+        self.assertEqual(store["meko"]["memories"], 4)
+        self.assertTrue(datapack["seed_evidence"]["api_key_created"])
+        # Aturan boleh menyebut kata secret, nilai kredensial tidak boleh ada.
+        blob = json.dumps(datapack)
+        for forbidden in ("sk-", "Bearer ", "meko_api_key_value"):
             self.assertNotIn(forbidden, blob)
 
 

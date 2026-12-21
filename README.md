@@ -9,8 +9,18 @@ shared, spreads to every model.
 
 ## What it does
 
+The dashboard is a Knowledge Codex in an editorial blueprint style:
+warm cream paper, bottle green, serif display type, a collapsible
+`~/memory/` tree on the left and the codex reader on the right.
+Ctrl+K opens memory search without shifting the layout, sidebar rules
+carry tooltips, and a COMMITTED to RETRIEVED bridge animation shows a
+memory travelling from Agent A to Agent B.
+
 - **Aturan Tim (team rules):** rules that apply to every agent, each with
   a mandatory "why" so any agent can ask why a rule exists.
+- **Masalah vs Solusi (problem vs solution diff):** the re-briefing
+  problem and the shared memory answer side by side, so judges see the
+  before and after in one screen.
 - **Panel Adu Model:** Agent A (one model) learns a new decision and
   stores it. Agent B (a different model, fresh session) receives only
   retrieved memory plus a task, never the original brief, and obeys.

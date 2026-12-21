@@ -2,12 +2,18 @@
 
 Belum dirender dan belum dipublikasikan. Render dan publikasi menunggu
 ACC eksplisit Owner. Subtitle humanize di bar bawah, tidak menutupi layar.
+Visual yang direkam adalah versi final Knowledge Codex editorial
+blueprint: krem, hijau botol, pohon memori kiri, codex kanan.
 
 1. Hook: "Agent A belajar sekali. Agent B langsung patuh. Tanpa brief ulang."
-2. Masalah: tim multi-agent mengulang konteks tiap sesi baru.
-3. Dashboard: panel Aturan Tim, tiap aturan ada alasan kenapanya.
+2. Masalah vs Solusi: tim multi-agent mengulang konteks tiap sesi baru,
+   lalu layar diff menunjukkan jawabannya.
+3. Knowledge Codex: pohon ~/memory/ di kiri, aturan tim tiap aturan ada
+   alasan kenapanya, tooltip aturan, Ctrl K cari memori tanpa geser layout.
 4. Adu Model live: Agent A claude-haiku-5-5 menyimpan keputusan,
-   Agent B deepseek-v4.1-flash sesi fresh menjawab dari memori saja.
+   animasi COMMITTED ke RETRIEVED, Agent B deepseek-v4.1-flash sesi fresh
+   menjawab dari memori saja.
 5. Jejak Keputusan: aturan salah direvisi lalu di-rollback, jejak utuh.
-6. Strip Meko: Collective Memory 1, Shared Knowledge 1, vectorized.
+6. Strip Meko: 4 memories seed, Collective Memory 1, Shared Knowledge 1,
+   vectorized, API key sudah dibuat.
 7. Penutup: "Satu memori. Semua agent. Keputusan bisa ditanya kenapa."

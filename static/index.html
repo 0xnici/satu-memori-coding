@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satu Memori Coding</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <p class="eyebrow">ContextCon · Shared Memory untuk Coding Agent</p>
+    <h1>Satu Memori Coding</h1>
+    <p class="sub">Agent A belajar sekali. Agent B, model berbeda, langsung patuh dari memori bersama. Tanpa brief ulang.</p>
+  </div>
+  <div class="meko-strip" id="mekoStrip" aria-label="Status Meko"></div>
+</header>
+
+<section class="stats" id="stats" aria-label="Ringkasan"></section>
+
+<main class="grid">
+  <section class="panel adu">
+    <div class="panel-head">
+      <h2>Panel Adu Model</h2>
+      <button id="aduBtn" class="primary">Jalankan Adu Live</button>
+    </div>
+    <p class="hint">Dua agent, dua model TurboRouter. Agent A menyimpan keputusan baru, Agent B sesi fresh hanya membaca memori hasil retrieval.</p>
+    <div class="flow">
+      <article class="agent">
+        <p class="tag">Agent A · belajar</p>
+        <h3 id="modelA">claude-haiku-5-5</h3>
+        <p id="textA" class="agent-text">Belum ada run live. Tekan tombol di atas.</p>
+      </article>
+      <div class="arrow" aria-hidden="true">memori<br>bersama →</div>
+      <article class="agent">
+        <p class="tag">Agent B · patuh</p>
+        <h3 id="modelB">deepseek-v4.1-flash</h3>
+        <p id="textB" class="agent-text">Brief asli tidak diulang ke Agent B.</p>
+      </article>
+    </div>
+    <div id="aduChecks" class="checks"></div>
+    <p id="aduError" class="error" role="alert"></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Aturan Tim</h2><span class="badge" id="ruleCount"></span></div>
+    <div id="rules" class="rules"></div>
+    <form id="ruleForm" class="rule-form">
+      <label>Aturan baru<input name="text" maxlength="280" required placeholder="Contoh: tombol utama selalu hijau daun"></label>
+      <label>Kenapa aturan ini ada<textarea name="why" maxlength="500" required rows="2" placeholder="Alasan yang bisa ditanya agent lain nanti"></textarea></label>
+      <button class="primary" type="submit">Simpan ke Memori</button>
+      <p id="ruleError" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="panel wide">
+    <div class="panel-head"><h2>Jejak Keputusan</h2><span class="hint">Setiap aturan bisa ditanya kenapa, dan bisa di-rollback.</span></div>
+    <div id="events" class="events"></div>
+  </section>
+</main>
+
+<footer>Meko Context Layer · TurboRouter dua model · File profil pribadi tidak pernah masuk datapack.</footer>
+<script src="app.js"></script>
+</body>
+</html>

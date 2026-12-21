@@ -1,0 +1,164 @@
+{
+  "adu_runs": [
+    {
+      "at": "2026-12-21T03:18:58+00:00",
+      "agent_a_model": "claude-haiku-5-5",
+      "agent_b_model": "deepseek-v4.1-flash",
+      "agent_a_text": "Keputusan disimpan: nama panel perbandingan model adalah **Adu Model**, bukan **Model Battle**.",
+      "agent_b_text": "Nama panel perbandingan model adalah **Adu Model**.",
+      "checks": {
+        "b_uses_adumodel_name": true,
+        "b_no_em_dash": true,
+        "different_models": true
+      }
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-21T02:23:00+00:00",
+      "detail": "Spike Meko lulus: Collective Memory 1, Shared Knowledge 1, vectorized.",
+      "kind": "spike",
+      "owner": "Owner",
+      "rule_id": "rule-001"
+    },
+    {
+      "at": "2026-12-21T03:18:46+00:00",
+      "kind": "rule_created",
+      "rule_id": "rule-005",
+      "detail": "Panel perbandingan model namanya Adu Model, bukan Model Battle.",
+      "owner": "Agent A"
+    },
+    {
+      "at": "2026-12-21T03:18:58+00:00",
+      "kind": "adu_run",
+      "rule_id": null,
+      "detail": "Agent A claude-haiku-5-5 belajar, Agent B deepseek-v4.1-flash patuh dari memori.",
+      "owner": "Dashboard"
+    },
+    {
+      "at": "2026-12-21T03:19:25+00:00",
+      "kind": "rule_revised",
+      "rule_id": "rule-005",
+      "detail": "Panel perbandingan model namanya Model Battle.",
+      "owner": "Owner"
+    },
+    {
+      "at": "2026-12-21T03:19:25+00:00",
+      "kind": "rule_rollback",
+      "rule_id": "rule-005",
+      "detail": "Panel perbandingan model namanya Adu Model, bukan Model Battle.",
+      "owner": "Owner"
+    }
+  ],
+  "meko": {
+    "api_key": "belum_dibuat",
+    "collective_memory": 1,
+    "datapack": "Satu Memori Coding",
+    "note": "Spike terbukti: aturan masuk datapack, dipromosikan ke shared knowledge, sesi agent baru menjawab benar. API key Meko adalah gate berikutnya, kredensial hanya di Secure Vault.",
+    "shared_knowledge": 1,
+    "spike_at": "2026-12-21",
+    "status": "spike_lulus",
+    "vectorized": true
+  },
+  "rules": [
+    {
+      "current_version": 1,
+      "id": "rule-001",
+      "status": "active",
+      "versions": [
+        {
+          "action": "created",
+          "created_at": "2026-12-21T02:23:00+00:00",
+          "owner": "Owner",
+          "source": "Spike Meko 21 Des 2026",
+          "text": "Jangan pakai em dash di copy produk. Pakai titik dua atau kalimat pendek.",
+          "version": 1,
+          "why": "Copy terasa ditulis manusia dan gampang dibaca di HP."
+        }
+      ]
+    },
+    {
+      "current_version": 1,
+      "id": "rule-002",
+      "status": "active",
+      "versions": [
+        {
+          "action": "created",
+          "created_at": "2026-12-21T03:20:00+00:00",
+          "owner": "Owner",
+          "source": "Seed datapack",
+          "text": "Bukti sebelum klaim: jalankan, ukur, atau screenshot dulu baru bilang selesai.",
+          "version": 1,
+          "why": "Klaim tanpa bukti bikin permukaan lain tertinggal versi lama."
+        }
+      ]
+    },
+    {
+      "current_version": 1,
+      "id": "rule-003",
+      "status": "active",
+      "versions": [
+        {
+          "action": "created",
+          "created_at": "2026-12-21T03:20:00+00:00",
+          "owner": "Owner",
+          "source": "Seed datapack",
+          "text": "Lisensi dicek dulu sebelum memakai kode, font, atau aset orang lain.",
+          "version": 1,
+          "why": "Galeri desain bukan lisensi. Yang diambil pola, bukan asetnya."
+        }
+      ]
+    },
+    {
+      "current_version": 1,
+      "id": "rule-004",
+      "status": "active",
+      "versions": [
+        {
+          "action": "created",
+          "created_at": "2026-12-21T03:20:00+00:00",
+          "owner": "Owner",
+          "source": "Seed datapack",
+          "text": "Submit, deploy, dan publish wajib persetujuan eksplisit pemilik proyek.",
+          "version": 1,
+          "why": "Aksi publik tidak boleh jalan dari tebakan agent."
+        }
+      ]
+    },
+    {
+      "id": "rule-005",
+      "status": "active",
+      "current_version": 3,
+      "versions": [
+        {
+          "version": 1,
+          "text": "Panel perbandingan model namanya Adu Model, bukan Model Battle.",
+          "why": "Nama panel harus bahasa tim sendiri agar demo gampang dijelaskan.",
+          "source": "Agent A (claude-haiku-5-5)",
+          "owner": "Agent A",
+          "created_at": "2026-12-21T03:18:46+00:00",
+          "action": "created"
+        },
+        {
+          "version": 2,
+          "text": "Panel perbandingan model namanya Model Battle.",
+          "why": "Tes jalur rollback: memori salah harus bisa ditarik.",
+          "source": "Dashboard",
+          "owner": "Owner",
+          "created_at": "2026-12-21T03:19:25+00:00",
+          "action": "revised"
+        },
+        {
+          "version": 3,
+          "text": "Panel perbandingan model namanya Adu Model, bukan Model Battle.",
+          "why": "Rollback ke versi 1. Alasan asli: Nama panel harus bahasa tim sendiri agar demo gampang dijelaskan.",
+          "source": "Rollback dashboard",
+          "owner": "Owner",
+          "created_at": "2026-12-21T03:19:25+00:00",
+          "action": "rollback",
+          "restored_from": 1
+        }
+      ]
+    }
+  ]
+}

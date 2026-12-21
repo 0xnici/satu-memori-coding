@@ -19,7 +19,7 @@
 
     <button id="cmdOpen" class="cmd-open" type="button" aria-haspopup="dialog">
       <span class="cmd-open-label">Cari memori…</span>
-      <kbd>Ctrl</kbd><kbd>K</kbd>
+      <kbd class="cmd-pill">Ctrl K</kbd>
     </button>
 
     <nav class="tree" id="tree" aria-label="Pohon memori"></nav>
@@ -28,7 +28,6 @@
 
     <footer class="side-foot">
       <span>Meko Context Layer · TurboRouter dua model</span>
-      <span>File profil pribadi tidak pernah masuk datapack.</span>
     </footer>
   </aside>
 
@@ -62,7 +61,7 @@
           <h3 id="modelA">claude-haiku-5-5</h3>
           <blockquote id="textA" class="agent-text">Belum ada run live. Tekan tombol di atas.</blockquote>
           <p class="agent-foot">Menulis keputusan ke Shared Memory</p>
-          <p class="guarded" id="guardedBadge"><span>Fallback / Guarded Mode</span> Model tidak menulis langsung. Dashboard yang commit keputusan Agent A ke memori bersama secara terverifikasi.</p>
+          <p class="guarded" id="guardedBadge"><span>Guarded / Fallback Mode</span> Model tidak menulis langsung. Dashboard yang commit keputusan Agent A ke memori bersama secara terverifikasi.</p>
         </article>
         <div class="bridge" id="bridge" aria-label="Memori bersama: keputusan Agent A committed lalu retrieved Agent B">
           <span class="bridge-line" aria-hidden="true"><span class="bridge-dot"></span></span>

@@ -111,10 +111,11 @@ function render() {
   $("#mekoStrip").innerHTML =
     '<p class="meko-title">Meko Context Layer</p><p class="meko-meta">Datapack ' + esc(m.datapack) +
     " · spike " + esc(m.spike_at) + " lulus · API key " + esc(m.api_key.replace("_", " ")) + "</p>" +
-    '<div class="row"><div><div class="num">' + (m.memories ?? "-") + '</div><small>Memories seed</small></div>' +
+    '<div class="row"><div><div class="num">' + (m.memories ?? "-") + '</div><small>Seed Memories</small></div>' +
     '<div><div class="num">' + m.collective_memory + '</div><small>Collective Memory</small></div>' +
     '<div><div class="num">' + m.shared_knowledge + '</div><small>Shared Knowledge</small></div>' +
-    '<div><div class="num">' + (m.vectorized ? "✓" : "-") + '</div><small>Vectorized</small></div></div>';
+    '<div><div class="num">' + (m.vectorized ? "✓" : "-") + '</div><small>Vectorized</small></div></div>' +
+    '<p class="meko-privacy">File profil pribadi tidak pernah masuk datapack.</p>';
   const s = state.stats;
   $("#stats").innerHTML = [
     [s.active_rules, "Aturan aktif", "synced · Meko seed"],

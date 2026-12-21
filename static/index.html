@@ -18,7 +18,7 @@
     </div>
 
     <button id="cmdOpen" class="cmd-open" type="button" aria-haspopup="dialog">
-      <span class="cmd-open-label">Cari istilah, aturan, jejak…</span>
+      <span class="cmd-open-label">Cari memori…</span>
       <kbd>Ctrl</kbd><kbd>K</kbd>
     </button>
 
@@ -61,18 +61,21 @@
           <p class="tag"><span class="tag-dot" aria-hidden="true"></span>Agent A · belajar</p>
           <h3 id="modelA">claude-haiku-5-5</h3>
           <blockquote id="textA" class="agent-text">Belum ada run live. Tekan tombol di atas.</blockquote>
-          <p class="agent-foot">Menyimpan keputusan ke memori bersama</p>
+          <p class="agent-foot">Menulis keputusan ke Shared Memory</p>
+          <p class="guarded" id="guardedBadge"><span>Fallback / Guarded Mode</span> Model tidak menulis langsung. Dashboard yang commit keputusan Agent A ke memori bersama secara terverifikasi.</p>
         </article>
-        <div class="bridge" aria-hidden="true">
-          <span class="bridge-line"><span class="bridge-dot"></span></span>
+        <div class="bridge" id="bridge" aria-label="Memori bersama: keputusan Agent A committed lalu retrieved Agent B">
+          <span class="bridge-line" aria-hidden="true"><span class="bridge-dot"></span></span>
           <span class="bridge-label">memori<br>bersama</span>
-          <span class="bridge-line"><span class="bridge-dot delay"></span></span>
+          <span class="commit-pill" id="commitPill"><b>COMMITTED</b><span aria-hidden="true">→</span><b>RETRIEVED</b></span>
+          <span class="bridge-line" aria-hidden="true"><span class="bridge-dot delay"></span></span>
         </div>
         <article class="agent agent-b">
           <p class="tag"><span class="tag-dot" aria-hidden="true"></span>Agent B · patuh</p>
           <h3 id="modelB">deepseek-v4.1-flash</h3>
           <blockquote id="textB" class="agent-text">Brief asli tidak diulang ke Agent B.</blockquote>
           <p class="agent-foot">Sesi fresh, hanya membaca hasil retrieval</p>
+          <p class="retrieved" id="retrievedBadge"><span>RETRIEVED</span> dari Shared Memory, brief asli tidak diulang.</p>
         </article>
       </div>
       <div class="adu-foot">

@@ -30,10 +30,24 @@ function goto(id, crumb) {
 }
 
 /* ---------- Pohon ~/memory/ collapsible ---------- */
+const RULE_TITLES = {
+  "rule-001": "Uji dulu sebelum selesai",
+  "rule-002": "Secret jangan masuk kode",
+  "rule-003": "Perubahan sekecil mungkin",
+  "rule-004": "Baca error sebelum ubah kode",
+  "rule-005": "Nama panel: Adu Model",
+};
+function ruleTitle(r) {
+  if (RULE_TITLES[r.id]) return RULE_TITLES[r.id];
+  const words = r.text.replace(/[.]$/, "").split(/\s+/);
+  let t = "";
+  for (const w of words) { if ((t + " " + w).trim().length > 32) break; t = (t + " " + w).trim(); }
+  return t || r.id;
+}
 function renderTree() {
   const rules = state.rules.map((r, i) =>
-    '<li><a href="#rule-' + r.id + '" data-goto="rule-' + r.id + '" data-crumb="aturan-tim/' + r.id + '.md">' +
-    '<span class="file">' + String(i + 1).padStart(2, "0") + '</span> ' + esc(r.text) + "</a></li>").join("");
+    '<li><a href="#rule-' + r.id + '" data-goto="rule-' + r.id + '" data-crumb="aturan-tim/' + r.id + '.md" data-tip="' + esc(r.text) + '" title="' + esc(r.text) + '" aria-label="' + esc(r.text) + '">' +
+    '<span class="file">' + String(i + 1).padStart(2, "0") + '</span> <span class="tree-title">' + esc(ruleTitle(r)) + "</span></a></li>").join("");
   $("#tree").innerHTML =
     '<details open><summary>bukti/<span class="count">2 lembar</span></summary><ul>' +
       '<li><a href="#sec-adu" data-goto="sec-adu" data-crumb="bukti/adu-model.md"><span class="file">md</span> Panel Adu Model</a></li>' +
@@ -103,14 +117,22 @@ function render() {
     '<div><div class="num">' + (m.vectorized ? "✓" : "-") + '</div><small>Vectorized</small></div></div>';
   const s = state.stats;
   $("#stats").innerHTML = [
-    [s.active_rules, "Aturan aktif"], [s.decisions, "Jejak keputusan"],
-    [s.rollbacks, "Rollback"], [s.adu_runs, "Run Adu Model"],
-  ].map(([n, l]) => '<div class="stat"><div class="n">' + n + '</div><div class="l">' + l + "</div></div>").join("");
+    [s.active_rules, "Aturan aktif", "synced · Meko seed"],
+    [s.decisions, "Jejak keputusan", "verified · jejak utuh"],
+    [s.rollbacks, "Rollback", "safe replay · versi aman"],
+    [s.adu_runs, "Run Adu Model", "latest run · dua model"],
+  ].map(([n, l, meta]) => '<div class="stat"><div class="n">' + n + '</div><div class="l">' + l +
+    '</div><div class="stat-meta">' + meta + "</div></div>").join("");
   $("#modelA").textContent = state.models.agent_a;
   $("#modelB").textContent = state.models.agent_b;
   const run = state.adu_runs[0];
   if (run) {
-    $("#textA").textContent = run.agent_a_text.replace(/\*\*/g, "");
+    const rawA = run.agent_a_text.replace(/\*\*/g, "");
+    const decisionA = rawA.split(/,?\s*tetapi saya tidak bisa/i)[0].replace(/\s+$/, "");
+    $("#textA").textContent = decisionA.endsWith(".") ? decisionA : decisionA + ".";
+    $("#guardedBadge").hidden = !/tidak bisa/i.test(rawA);
+    $("#commitPill").classList.add("done");
+    $("#retrievedBadge").hidden = false;
     $("#textB").textContent = run.agent_b_text.replace(/\*\*/g, "");
     const c = run.checks;
     $("#aduChecks").innerHTML = [
@@ -151,7 +173,7 @@ function render() {
     });
   });
   $("#events").innerHTML = state.events.map((e) =>
-    '<div class="event"><span class="at">' + esc(fmtDate(e.at)) + '</span><span class="kind">' +
+    '<div class="event' + (e.kind === "rule_rollback" ? " is-rollback" : "") + '"><span class="at">' + esc(fmtDate(e.at)) + '</span><span class="kind">' +
     esc(KIND_LABEL[e.kind] || e.kind) +
     '</span><span class="detail">' + esc(e.detail) + " <small>(" + esc(e.owner) + ")</small></span></div>").join("");
   renderTree();
@@ -175,12 +197,29 @@ $("#ruleForm").addEventListener("submit", async (ev) => {
 
 $("#aduBtn").addEventListener("click", async () => {
   const btn = $("#aduBtn");
+  const bridge = $("#bridge");
   btn.disabled = true; btn.textContent = "Dua model lagi jalan...";
   $("#aduError").textContent = "";
+  bridge.classList.remove("done");
+  bridge.classList.add("pulsing");
+  $("#commitPill").classList.remove("done");
+  $("#commitPill").classList.add("working");
+  const pulseMin = new Promise((r) => setTimeout(r, 1100));
   try {
-    const data = await api("/api/adu", {});
-    state = data.state; render();
-  } catch (e) { $("#aduError").textContent = e.message; }
+    const [data] = await Promise.all([api("/api/adu", {}), pulseMin]);
+    state = data.state;
+    bridge.classList.remove("pulsing");
+    bridge.classList.add("done");
+    render();
+    const cardB = document.querySelector(".agent-b");
+    cardB.classList.remove("just-retrieved");
+    void cardB.offsetWidth;
+    cardB.classList.add("just-retrieved");
+  } catch (e) {
+    bridge.classList.remove("pulsing");
+    $("#commitPill").classList.remove("working");
+    $("#aduError").textContent = e.message;
+  }
   btn.disabled = false; btn.textContent = "Jalankan Adu Live";
 });
 

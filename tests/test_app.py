@@ -68,6 +68,16 @@ class MemoryStoreTest(unittest.TestCase):
         for forbidden in ("sk-", "Bearer ", "meko_api_key_value"):
             self.assertNotIn(forbidden, blob)
 
+    def test_mobile_delta_contract(self):
+        root = Path(__file__).parent.parent / "static"
+        html = (root / "index.html").read_text()
+        css = (root / "styles.css").read_text()
+        js = (root / "app.js").read_text()
+        self.assertIn("CODEX VIEW", html)
+        self.assertIn(".codex{gap:28px}", css)
+        for label in ("SEED MEMORIES", "COLLECTIVE MEMORY", "SHARED KNOWLEDGE", "VECTORIZED"):
+            self.assertIn(label, js)
+
 
 if __name__ == "__main__":
     unittest.main()
